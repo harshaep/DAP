@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-18T03:11:27.771834Z",
+  "_captured_run_id": "r_9b7e45b9cd68483394534310a41b772a",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set USCRPT.CLEANUSCR1 has 16 observations and 14 variables.",
+    "NOTE: There were 16 observations read from the data set USCRPT.CLEANUSCR1.",
+    "NOTE: The data set USCRPT.FORMATDATA has 16 observations and 15 variables.",
+    "NOTE: There were 16 observations read from the data set USCRPT.FORMATDATA."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": []
+  }
+}

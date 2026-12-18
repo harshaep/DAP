@@ -1,0 +1,401 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Bundle setup: stands in for the CSV import in Obj1andobj2.sas (cleanuscr1.csv is not
+5             in the repo). Same columns as the CSV; USCRPT points at WORK. */
+6          libname USCRPT "%sysfunc(pathname(work))";
+NOTE: Libref USCRPT refers to the same physical library as WORK.
+NOTE: Libref USCRPT was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_9b7e45b9cd68483394534310a41b772a/work/9ea2af22-c5e5-4746-9391-b2db33052f11
+7
+8          data USCRPT.cleanuscr1;
+9          	infile datalines dsd truncover;
+10         	input State :$30. City :$30. Population Violent_Crime Murder Robbery Aggravated_assault
+11         	      Property_Crime Burglary Larceny_theft Motor_vehicle_theft Arson Rape Year;
+12         datalines;
+29         ;
+30         run;
+
+NOTE: The data set USCRPT.CLEANUSCR1 has 16 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+31
+32         /* ---- Obj1andobj2.sas, from the formatdata step onward ---- */
+33
+34         data USCRPT.formatdata;
+35         	set USCRPT.cleanuscr1;
+36         	total_crime_city = sum(Violent_Crime,Property_crime,arson);
+37         	vio_crime_per = (violent_crime/total_crime_city) * 100;
+38         	prop_crime_per = (property_crime/total_crime_city) * 100;
+39         	arson_per = (arson/total_crime_city) * 100;
+40         	Vio_Crime_Rate = (Violent_Crime/Population)*100000;
+41         	Pro_Crime_Rate = (Property_Crime/Population)*100000;
+42         	Arson_Crime_Rate = (Arson/Population)*100000;
+43         	Tot_Crime_Rate = (Total_Crime_City/Population)*100000;
+44         	drop murder robbery aggravated_assault burglary larceny_theft motor_vehicle_theft rape;
+45         	label Violent_Crime = 'Violent Crime'
+46         		  Property_Crime = 'Property Crime'
+47         		  Total_Crime_City = 'Total Crime'
+48         		  Vio_Crime_Rate = 'Violent Crime Rate'
+49         		  Pro_Crime_Rate = 'Property Crime Rate'
+50         		  Arson_Crime_Rate = 'Arson Crime Rate'
+51         		  Tot_Crime_Rate = 'Total Crime Rate';
+52         	format population comma9. vio_crime_per 5.2 prop_crime_per 5.2 arson_per 5.2 vio_crime_rate 6.
+53         		   Pro_Crime_Rate 6. Arson_Crime_Rate 6. Tot_Crime_Rate 6.;
+54         run;
+
+NOTE: There were 16 observations read from the data set USCRPT.CLEANUSCR1.
+NOTE: The data set USCRPT.FORMATDATA has 16 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+55
+56
+57         proc contents data = uscrpt.formatdata;
+58         run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59
+60         proc print data = uscrpt.formatdata;
+61         run;
+
+NOTE: There were 16 observations read from the data set USCRPT.FORMATDATA.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+62
+63         proc sort data = uscrpt.formatdata;
+64         by descending population;
+65         run;
+NOTE: There were 16 observations read from the data set USCRPT.FORMATDATA.
+NOTE: The data set USCRPT.FORMATDATA has 16 observations and 15 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+66
+67         /* Proc to find total Crime data per State and City Objective 1*/
+68
+69
+70
+71         proc tabulate data = USCRPT.formatdata out = uscrpt.tot_crime_state order=data format = comma10.;
+72         title 'Total crime count for each state per year';
+73         	 class State Year;
+74         	 var population violent_Crime property_crime arson total_crime_city;
+75         	table state all,year*((population*(SUM='')) (violent_Crime*(SUM='')) (property_crime*(SUM=''))
+76         		  (arson*(SUM='')) (total_crime_city*(SUM='')));
+77         	RUN;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+78
+79         proc tabulate data = USCRPT.formatdata out = uscrpt.tot_crime_city order=data format = comma10.;
+80         title 'Total crime count for each City per year';
+81         	 class City Year;
+82         	 var population violent_Crime property_crime arson total_crime_city;
+83         	table City all,year*((population*(SUM='')) (violent_Crime*(SUM='')) (property_crime*(SUM=''))
+84         		  (arson*(SUM='')) (total_crime_city*(SUM='')));
+85         	RUN;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+86
+87
+88
+89         /* to get rank based on violent crime rate per city*/
+90         proc sort data = uscrpt.formatdata out = asc_report;
+91         		  by State;
+92         run;
+NOTE: There were 16 observations read from the data set USCRPT.FORMATDATA.
+NOTE: The data set WORK.ASC_REPORT has 16 observations and 15 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+93
+94         /*Population per state*/
+95         proc print data = work.asc_report noobs;
+96         run;
+
+NOTE: There were 16 observations read from the data set WORK.ASC_REPORT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+97         proc sort data = work.asc_report;
+98         	by year;
+99         run;
+NOTE: There were 16 observations read from the data set WORK.ASC_REPORT.
+NOTE: The data set WORK.ASC_REPORT has 16 observations and 15 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+100
+101
+102        /* to get rank based on violent crime rate per city*/
+103        proc rank data = work.asc_report out = top3 ties = dense descending;
+104        	by year;
+105        	var tot_crime_rate;
+106        	ranks totcrime_rank;
+107        run;
+
+NOTE: There were 16 observations read from the data set WORK.ASC_REPORT.
+NOTE: The data set WORK.TOP3 has 16 observations and 16 variables.
+NOTE: PROCEDURE RANK used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+108
+109        proc sort data = work.top3;
+110        by totcrime_rank;
+111        run;
+NOTE: There were 16 observations read from the data set WORK.TOP3.
+NOTE: The data set WORK.TOP3 has 16 observations and 16 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+112
+113        title 'City Rank based on Total Crime Rate for year 2014';
+114        proc print data = work.top3 label noobs;
+115        	var state city year population Total_Crime_city tot_crime_rate totcrime_rank;
+116        	where year = 2014;
+117        	label totcrime_rank = 'Total Crime Rank';
+118        	format  total_crime_city comma9. tot_crime_rate comma9.;
+119        run;
+
+NOTE: There were 8 observations read from the data set WORK.TOP3.
+      WHERE year=2014;
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+120
+121        title 'City Rank based on Total Crime Rate for the year 2015';
+122        proc print data = work.top3 label noobs;
+123        	var state city year population Total_Crime_city tot_crime_rate totcrime_rank;
+124        	where year = 2015;
+125        	label totcrime_rank = 'Total Crime Rank';
+126        	format  total_crime_city comma9. tot_crime_rate comma9.;
+127        run;
+
+NOTE: There were 8 observations read from the data set WORK.TOP3.
+      WHERE year=2015;
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+128
+129        /*proc tabulate data = work.top3 out = uscrpt.top3 order=data format = comma10.;
+130        title 'Total crime count for each City per year';
+131        	 class City Year;
+132        	 var population violent_Crime property_crime arson total_crime_city vio_crime_rate viocrime_rank;
+133        	table City all,year*((population*(SUM='')) (violent_Crime*(SUM='')) (property_crime*(SUM=''))
+134        		  (arson*(SUM='')) (total_crime_city*(SUM='')) (vio_crime_rate*(SUM = '')) (viocrime_rank*(SUM='')));
+135        	RUN; */
+136
+137
+138        proc print data = uscrpt.tot_crime_state;
+139        run;
+
+NOTE: There were 10 observations read from the data set USCRPT.TOT_CRIME_STATE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+140
+141        /*Highest Crime Rate per State*/
+142        data uscrpt.tot_crime_state_2014;
+143        	set uscrpt.tot_crime_state;
+144        	where year = 2014;
+145        run;
+
+NOTE: There were 5 observations read from the data set USCRPT.TOT_CRIME_STATE.
+      WHERE year=2014;
+NOTE: The data set USCRPT.TOT_CRIME_STATE_2014 has 5 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+146
+147        proc print data = uscrpt.tot_crime_State (obs=43) noobs;
+148        where year = 2014;
+149        run;
+
+NOTE: There were 5 observations read from the data set USCRPT.TOT_CRIME_STATE.
+      WHERE year=2014;
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+150
+151        data uscrpt.tot_crime_state_rate;
+152        set uscrpt.tot_crime_state;
+153        	tot_crime_state_rate = (total_crime_city_sum/Population_sum)*100000;
+154        	format tot_crime_state_rate comma10.;
+155        run;
+
+NOTE: There were 10 observations read from the data set USCRPT.TOT_CRIME_STATE.
+NOTE: The data set USCRPT.TOT_CRIME_STATE_RATE has 10 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+156
+157        proc print data = uscrpt.tot_crime_state_rate noobs;
+158        	where year = 2014;
+159        run;
+
+NOTE: There were 5 observations read from the data set USCRPT.TOT_CRIME_STATE_RATE.
+      WHERE year=2014;
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+160        proc sort data = uscrpt.tot_crime_state_rate;
+161        by descending Tot_crime_state_rate;
+162        where year = 2014;
+163        run;
+NOTE: There were 5 observations read from the data set USCRPT.TOT_CRIME_STATE_RATE.
+      WHERE year=2014;
+NOTE: The data set USCRPT.TOT_CRIME_STATE_RATE has 5 observations and 11 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+164
+165        title 'Highest Total Crime Rate by State for Year 2014';
+166        proc print data = uscrpt.tot_crime_state_rate label noobs;
+167        	var State Year Population_sum Violent_Crime_sum Property_Crime_sum Arson_sum
+168        		Total_crime_city_sum tot_crime_state_rate;
+169        	label Population_Sum = 'State Population'
+170        		  Violent_Crime_Sum = 'Total Violent Crime of State'
+171        		  Property_Crime_Sum = 'Total Property Crime of State'
+172        		  Arson_sum = 'Total Arson Crime of State'
+173        		  Total_crime_city_sum = 'Total Crime of State'
+174        		  Tot_crime_state_rate = 'Crime Rate of State';
+175        	format population_sum comma9. violent_crime_sum comma9. property_crime_sum comma9.
+176        		   arson_sum comma9. total_crime_city_sum comma9. total_crime_state_rate comma9.;
+177
+178        run;
+WARNING: Variable TOTAL_CRIME_STATE_RATE not found in data set USCRPT.TOT_CRIME_STATE_RATE.
+
+NOTE: There were 5 observations read from the data set USCRPT.TOT_CRIME_STATE_RATE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+179
+180
+181        data uscrpt.tot_crime_state_2015;
+182        	set uscrpt.tot_crime_state;
+183        	where year = 2015;
+184        run;
+
+NOTE: There were 5 observations read from the data set USCRPT.TOT_CRIME_STATE.
+      WHERE year=2015;
+NOTE: The data set USCRPT.TOT_CRIME_STATE_2015 has 5 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+185
+186        proc print data = uscrpt.tot_crime_State (obs=43) noobs;
+187        where year = 2015;
+188        run;
+
+NOTE: There were 5 observations read from the data set USCRPT.TOT_CRIME_STATE.
+      WHERE year=2015;
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+189
+190        data uscrpt.tot_crime_state_rate;
+191        set uscrpt.tot_crime_state;
+192        	tot_crime_state_rate = (total_crime_city_sum/Population_sum)*100000;
+193        	format tot_crime_state_rate comma10.;
+194        run;
+
+NOTE: There were 10 observations read from the data set USCRPT.TOT_CRIME_STATE.
+NOTE: The data set USCRPT.TOT_CRIME_STATE_RATE has 10 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+195
+196
+197        proc sort data = uscrpt.tot_crime_state_rate;
+198        by descending Tot_crime_state_rate;
+199        where year = 2015;
+200        run;
+NOTE: There were 5 observations read from the data set USCRPT.TOT_CRIME_STATE_RATE.
+      WHERE year=2015;
+NOTE: The data set USCRPT.TOT_CRIME_STATE_RATE has 5 observations and 11 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+201
+202        title 'Highest Total Crime Rate by State for Year 2015';
+203        proc print data = uscrpt.tot_crime_state_rate label noobs;
+204        	var State Year Population_sum Violent_Crime_sum Property_Crime_sum Arson_sum
+205        		Total_crime_city_sum tot_crime_state_rate;
+206        	label Population_Sum = 'State Population'
+207        		  Violent_Crime_Sum = 'Total Violent Crime of State'
+208        		  Property_Crime_Sum = 'Total Property Crime of State'
+209        		  Arson_sum = 'Total Arson Crime of State'
+210        		  Total_crime_city_sum = 'Total Crime of State'
+211        		  Tot_crime_state_rate = 'Crime Rate of State';
+212        	format population_sum comma9. violent_crime_sum comma9. property_crime_sum comma9.
+213        		   arson_sum comma9. total_crime_city_sum comma9. total_crime_state_rate comma9.;
+214
+215        run;
+WARNING: Variable TOTAL_CRIME_STATE_RATE not found in data set USCRPT.TOT_CRIME_STATE_RATE.
+
+NOTE: There were 5 observations read from the data set USCRPT.TOT_CRIME_STATE_RATE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+216
+217
+218
+219

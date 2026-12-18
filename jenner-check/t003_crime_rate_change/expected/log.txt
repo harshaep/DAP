@@ -1,0 +1,413 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Bundle setup: stands in for the formatdata table that ImportPrg.sas builds from the
+5             Excel report (the workbook is not in the repo). USCRPT points at WORK. */
+6          libname USCRPT "%sysfunc(pathname(work))";
+NOTE: Libref USCRPT refers to the same physical library as WORK.
+NOTE: Libref USCRPT was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_1f3d2a28b1a7463d8bf63a444b0a8fc0/work/b6a02a3c-2b83-43ac-b337-ddde41d05731
+7
+8          data USCRPT.formatdata;
+9          	infile datalines dsd truncover;
+10         	input State :$30. City :$30. Year Population Violent_Crime Property_Crime Arson;
+11         	total_crime_city = sum(Violent_Crime,Property_crime,arson);
+12         	vio_crime_per = (violent_crime/total_crime_city) * 100;
+13         	prop_crime_per = (property_crime/total_crime_city) * 100;
+14         	arson_per = (arson/total_crime_city) * 100;
+15         datalines;
+32         ;
+33         run;
+
+NOTE: The data set USCRPT.FORMATDATA has 16 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+34
+35         /* ---- CrimeRatePerCh.sas, unchanged ---- */
+36
+37         /* to get total crime ratio and percentage change*/
+38         /* SHow top 3 and last 3*/
+39         proc print data = uscrpt.formatdata;
+40         run;
+
+NOTE: There were 16 observations read from the data set USCRPT.FORMATDATA.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41
+42         data uscrpt.rate;
+43         	set uscrpt.formatdata;
+44         crime_rate = (total_crime_city/population)*100000;
+45         run;
+
+NOTE: There were 16 observations read from the data set USCRPT.FORMATDATA.
+NOTE: The data set USCRPT.RATE has 16 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+46
+47         proc sort data = uscrpt.rate;
+48         	by state;
+49         run;
+NOTE: There were 16 observations read from the data set USCRPT.RATE.
+NOTE: The data set USCRPT.RATE has 16 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+50         proc print data = uscrpt.rate noobs;
+51         by state;
+52         run;
+
+NOTE: There were 16 observations read from the data set USCRPT.RATE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+53
+54         data rate2014 rate2015;
+55         	set uscrpt.rate;
+56         	if (Year = 2014) then output rate2014;
+57         	if (Year = 2015) then output rate2015;
+58
+59         run;
+
+NOTE: There were 16 observations read from the data set USCRPT.RATE.
+NOTE: The data set WORK.RATE2014 has 8 observations and 12 variables.
+NOTE: The data set WORK.RATE2015 has 8 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+60
+61         proc print data = work.rate2014;
+62         run;
+
+NOTE: There were 8 observations read from the data set WORK.RATE2014.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+63
+64         proc print data = work.rate2015;
+65         run;
+
+NOTE: There were 8 observations read from the data set WORK.RATE2015.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+66         data rate2015_new;
+67         	set work.rate2015;
+68         	rename crime_rate = crime_rate_2015
+69         		   population = population_2015
+70         		   violent_crime = vio_crime_2015
+71         		   property_crime = pro_crime_2015
+72         		   arson = arson_2015
+73         		   total_crime_city = tot_crime_city_2015
+74         		   vio_crime_per = vio_crime_per_2015
+75         		   prop_crime_per = prop_crime_per_2015
+76         		   arson_per = arson_per_2015;
+77         run;
+
+NOTE: There were 8 observations read from the data set WORK.RATE2015.
+NOTE: The data set WORK.RATE2015_NEW has 8 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+78
+79         data uscrpt.rate_year (drop = year );
+80         	merge rate2014 rate2015_new;
+81         	by state;
+82         	Tot_Crime_per_change = (crime_rate_2015-crime_rate)/crime_rate * 100;
+83         	Vio_Crime_Per_Change = (Vio_crime_2015-violent_crime)/violent_crime * 100;
+84         	Pro_Crime_per_Change = (Pro_Crime_2015 - property_Crime)/Property_Crime * 100;
+85         run;
+NOTE: MERGE statement has more than one data set with repeats of BY values.
+
+NOTE: There were 8 observations read from the data set WORK.RATE2014.
+NOTE: There were 8 observations read from the data set WORK.RATE2015_NEW.
+NOTE: The data set USCRPT.RATE_YEAR has 8 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+86
+87         /*Sort data set in descending order of Violent Crime Change*/
+88         proc sort data = uscrpt.rate_year;
+89         by descending vio_crime_per_change;
+90         run;
+NOTE: There were 8 observations read from the data set USCRPT.RATE_YEAR.
+NOTE: The data set USCRPT.RATE_YEAR has 8 observations and 23 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+91
+92
+93         title 'Top Violent Crime Percentage Increase by Cities';
+94         proc print data = uscrpt.rate_year label noobs;
+95         	var State City Population violent_crime vio_crime_2015 vio_crime_per_change;
+96         	label violent_crime = '2014 Violent Crime'
+97         		  vio_crime_2015 = '2015 Violent Crime'
+98         		  vio_crime_per_change = 'Violent Crime Percentage Change';
+99         	format violent_crime comma6. vio_crime_2015 comma6. vio_crime_per_change comma7.2;
+100        run;
+
+NOTE: There were 8 observations read from the data set USCRPT.RATE_YEAR.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+101
+102        proc sort data = uscrpt.rate_year;
+103        by vio_crime_per_change;
+104        run;
+NOTE: There were 8 observations read from the data set USCRPT.RATE_YEAR.
+NOTE: The data set USCRPT.RATE_YEAR has 8 observations and 23 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+105
+106        title 'Least Violent Crime Percentage Increase by Cities';
+107        proc print data = uscrpt.rate_year label noobs;
+108        	var State City Population violent_crime vio_crime_2015 vio_crime_per_change;
+109        	label violent_crime = '2014 Violent Crime'
+110        		  vio_crime_2015 = '2015 Violent Crime'
+111        		  vio_crime_per_change = 'Violent Crime Percentage Change';
+112        	format violent_crime comma6. vio_crime_2015 comma6. vio_crime_per_change comma7.2;
+113        run;
+
+NOTE: There were 8 observations read from the data set USCRPT.RATE_YEAR.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+114
+115
+116        /*Sort Dataset in descending order of Property Crime Change*/
+117        proc sort data = uscrpt.rate_year;
+118        by descending pro_crime_per_change;
+119        run;
+NOTE: There were 8 observations read from the data set USCRPT.RATE_YEAR.
+NOTE: The data set USCRPT.RATE_YEAR has 8 observations and 23 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+120
+121        title 'Top Property Crime Percentage Increase by Cities';
+122        proc print data = uscrpt.rate_year label noobs;
+123        	var State City Population Property_crime pro_crime_2015 pro_crime_per_change;
+124        	label property_crime = '2014 Property Crime'
+125        		  pro_crime_2015 = '2015 Property Crime'
+126        		  pro_crime_per_change = 'Property Crime Percentage Change';
+127        	format property_crime comma6. pro_crime_2015 comma6. pro_crime_per_change comma7.2;
+128        run;
+
+NOTE: There were 8 observations read from the data set USCRPT.RATE_YEAR.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+129
+130        /*Sort Dataset in descending order of Property Crime Change*/
+131        proc sort data = uscrpt.rate_year;
+132        by pro_crime_per_change;
+133        run;
+NOTE: There were 8 observations read from the data set USCRPT.RATE_YEAR.
+NOTE: The data set USCRPT.RATE_YEAR has 8 observations and 23 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+134
+135        title 'Least Property Crime Percentage Increase by Cities';
+136        proc print data = uscrpt.rate_year label noobs;
+137        	var State City Population Property_crime pro_crime_2015 pro_crime_per_change;
+138        	label property_crime = '2014 Property Crime'
+139        		  pro_crime_2015 = '2015 Property Crime'
+140        		  pro_crime_per_change = 'Property Crime Percentage Change';
+141        	format property_crime comma6. pro_crime_2015 comma6. pro_crime_per_change comma7.2;
+142        run;
+
+NOTE: There were 8 observations read from the data set USCRPT.RATE_YEAR.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+143
+144
+145
+146        /*State wise Violent Crime Change*/
+147        proc sql;
+148        create table uscrpt.vio_crime_state_change as
+149        select distinct(State),SUM(Population)as Population,SUM(Violent_Crime)as ViolentCrime,
+150        	   sum(Property_Crime)as PropertyCrime,sum(arson)as Arson,sum(vio_crime_2015)as ViolentCrime2015,
+151        	   sum(pro_crime_2015)as PropertyCrime2015,sum(arson_2015)as ArsonCrime2015 from uscrpt.rate_year
+152        	   where violent_crime < 30000 group by state;
+NOTE: Table USCRPT.VIO_CRIME_STATE_CHANGE created, with 4 rows and 8 columns.
+153        run;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+154
+155        data  uscrpt.vio_crime_state_change;
+156        set uscrpt.vio_crime_state_change;
+157        Vio_Crime_Per_Change = (Violentcrime2015-violentcrime)/violentcrime * 100;
+158        Pro_Crime_Per_Change = (PropertyCrime2015-PropertyCrime)/Propertycrime * 100;
+159        format violentcrime comma6. violentcrime2015 comma6. vio_crime_per_change comma6.2 pro_crime_per_change comma6.2;
+160        run;
+
+NOTE: There were 4 observations read from the data set USCRPT.VIO_CRIME_STATE_CHANGE.
+NOTE: The data set USCRPT.VIO_CRIME_STATE_CHANGE has 4 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+161
+162
+163        /* Sort to display Top Violent Crime Change States*/
+164        proc sort data = uscrpt.vio_crime_state_change;
+165        by descending vio_crime_per_change;
+166        run;
+NOTE: There were 4 observations read from the data set USCRPT.VIO_CRIME_STATE_CHANGE.
+NOTE: The data set USCRPT.VIO_CRIME_STATE_CHANGE has 4 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+167
+168        title 'Top Violent Crime Percentage Change States';
+169        proc print data = uscrpt.vio_crime_state_change label noobs;
+170        var State ViolentCrime ViolentCrime2015 vio_crime_per_change;
+171        label ViolentCrime = 'Violent Crime 2014'
+172        	  ViolentCrime2015 = 'Violent Crime 2015'
+173        	  vio_crime_per_change = 'Violent Crime Percentage Change';
+174        run;
+
+NOTE: There were 4 observations read from the data set USCRPT.VIO_CRIME_STATE_CHANGE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+175
+176        /* Sort to display Least Violent Crime Change States*/
+177        proc sort data = uscrpt.vio_crime_state_change;
+178        by vio_crime_per_change;
+179        run;
+NOTE: There were 4 observations read from the data set USCRPT.VIO_CRIME_STATE_CHANGE.
+NOTE: The data set USCRPT.VIO_CRIME_STATE_CHANGE has 4 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+180
+181        title 'Least Violent Crime Percentage Change States';
+182        proc print data = uscrpt.vio_crime_state_change label noobs;
+183        var State ViolentCrime ViolentCrime2015 vio_crime_per_change;
+184        label ViolentCrime = 'Violent Crime 2014'
+185        	  ViolentCrime2015 = 'Violent Crime 2015'
+186        	  vio_crime_per_change = 'Violent Crime Percentage Change';
+187        run;
+
+NOTE: There were 4 observations read from the data set USCRPT.VIO_CRIME_STATE_CHANGE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+188
+189        /* Sort to display Top Property Crime Change States*/
+190        proc sort data = uscrpt.vio_crime_state_change;
+191        by descending pro_crime_per_change;
+192        run;
+NOTE: There were 4 observations read from the data set USCRPT.VIO_CRIME_STATE_CHANGE.
+NOTE: The data set USCRPT.VIO_CRIME_STATE_CHANGE has 4 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+193
+194        title 'Top Property Crime Percentage Change States';
+195        proc print data = uscrpt.vio_crime_state_change label noobs;
+196        var State PropertyCrime PropertyCrime2015 Pro_crime_per_change;
+197        	label PropertyCrime = 'Property Crime 2014'
+198        	  	  PropertyCrime2015 = 'Property Crime 2015'
+199        	  	  pro_crime_per_change = 'Property Crime Percentage Change';
+200        	format PropertyCrime comma6. PropertyCrime2015 comma6. Pro_crime_per_change comma6.2;
+201
+202        run;
+
+NOTE: There were 4 observations read from the data set USCRPT.VIO_CRIME_STATE_CHANGE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+203
+204        /* Sort to display Least Property Crime Change States*/
+205        proc sort data = uscrpt.vio_crime_state_change;
+206        by pro_crime_per_change;
+207        run;
+NOTE: There were 4 observations read from the data set USCRPT.VIO_CRIME_STATE_CHANGE.
+NOTE: The data set USCRPT.VIO_CRIME_STATE_CHANGE has 4 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+208
+209        title 'Least Property Crime Percentage Change States';
+210        proc print data = uscrpt.vio_crime_state_change label noobs;
+211        var State PropertyCrime PropertyCrime2015 Pro_crime_per_change;
+212        	label PropertyCrime = 'Property Crime 2014'
+213        	  	  PropertyCrime2015 = 'Property Crime 2015'
+214        	  	  pro_crime_per_change = 'Property Crime Percentage Change';
+215        	  format PropertyCrime comma6. PropertyCrime2015 comma6. Pro_crime_per_change comma6.2;
+216        run;
+
+NOTE: There were 4 observations read from the data set USCRPT.VIO_CRIME_STATE_CHANGE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+217
+218
+219
+220
+221

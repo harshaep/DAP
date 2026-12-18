@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_import_clean",
+  "source_file": "ImportPrg.sas",
+  "source_blob_sha": "9b848409fa6a020d231ceecc21759118d5479124",
+  "source_commit": "2c14d2d4ad8b67836e91cbe4ed1d7fabebb216bd",
+  "notes": "data step, PROC STDIZE and formatdata from ImportPrg.sas on a small inline USCReport table standing in for the Excel import"
+}

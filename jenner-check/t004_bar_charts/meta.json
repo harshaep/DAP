@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_bar_charts",
+  "source_file": "BarChart.sas",
+  "source_blob_sha": "93b96e119c2c23bfd25a1742b4939149a86dd27e",
+  "source_commit": "2c14d2d4ad8b67836e91cbe4ed1d7fabebb216bd",
+  "notes": "whole BarChart.sas (PROC SGPLOT bars, PROC TABULATE, PROC SQL) on inline tables standing in for the imported workbook"
+}

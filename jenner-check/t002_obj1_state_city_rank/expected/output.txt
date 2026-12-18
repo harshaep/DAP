@@ -1,0 +1,354 @@
+                                                   The Jenner System               03:11 Friday, December 18, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        USCRPT.FORMATDATA      Observations          16
+                         Member Type          DATA                   Variables             15
+                         Engine               PARQUET                Indexes               0
+                         Created              12/18/2026 03:11:24    Observation Length    168
+                         Last Modified        12/18/2026 03:11:24    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  16384
+Max Obs per Page    97
+Filename            /tmp/work/r_9b7e45b9cd68483394534310a41b772a/work/9ea2af22-c5e5-4746-9391-b2db33052f11/formatdata.pa
+                    rquet
+Release Created     1.5.144
+Host Created        LINUX
+Inode Number        11910815
+Access Permission   rw-r--r--
+File Size (bytes)   12346
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                         #    Variable            Type    Len    Format     Label
+
+                         6    Arson               Num       8
+                        14    Arson_Crime_Rate    Num       8    6.         Arson Crime Rate
+                        11    arson_per           Num       8    5.2
+                         2    City                Char     30
+                         3    Population          Num       8    COMMA9.
+                         5    Property_Crime      Num       8               Property Crime
+                        10    prop_crime_per      Num       8    5.2
+                        13    Pro_Crime_Rate      Num       8    6.         Property Crime Rate
+                         1    State               Char     30
+                         8    total_crime_city    Num       8               Total Crime
+                        15    Tot_Crime_Rate      Num       8    6.         Total Crime Rate
+                         4    Violent_Crime       Num       8               Violent Crime
+                         9    vio_crime_per       Num       8    5.2
+                        12    Vio_Crime_Rate      Num       8    6.         Violent Crime Rate
+                         7    Year                Num       8
+
+                                                   The Jenner System               03:11 Friday, December 18, 2026     2
+
+                                                                 t                                        A
+                                                                 o                                        r
+                                                  P              t             p            V      P      s      T
+                                             V    r              a       v     r            i      r      o      o
+                                             i    o              l       i     o            o      o      n      t
+                                             o    p              _       o     p            _      _      _      _
+                                         P   l    e              c       _     _            C      C      C      C
+                                         o   e    r              r       c     c     a      r      r      r      r
+                                         p   n    t              i       r     r     r      i      i      i      i
+                                         u   t    y              m       i     i     s      m      m      m      m
+                                         l   _    _              e       m     m     o      e      e      e      e
+              S                          a   C    C    A         _       e     e     n      _      _      _      _
+              t           C              t   r    r    r    Y    c       _     _     _      R      R      R      R
+       O      a           i              i   i    i    s    e    i       p     p     p      a      a      a      a
+       b      t           t              o   m    m    o    a    t       e     e     e      t      t      t      t
+       s      e           y              n   e    e    n    r    y       r     r     r      e      e      e      e
+
+       1 MISSISSIPPI Jackson       173,000 1100  5000  50 2014  6150 17.89 81.30  0.81    636   2890     29   3555
+       2 MISSISSIPPI Gulfport       70,000  300  2600  26 2014  2926 10.25 88.86  0.89    429   3714     37   4180
+       3 WASHINGTON  Seattle       660,000 3300 32000 320 2014 35620  9.26 89.84  0.90    500   4848     48   5397
+       4 WASHINGTON  Spokane       210,000 1500 14000 140 2014 15640  9.59 89.51  0.90    714   6667     67   7448
+       5 NEW MEXICO  Albuquerque   555,000 6300 32000 320 2014 38620 16.31 82.86  0.83   1135   5766     58   6959
+       6 NEW MEXICO  Las Cruces    100,000  700  4900  49 2014  5649 12.39 86.74  0.87    700   4900     49   5649
+       7 OHIO        Columbus      850,000 4800 36000 360 2014 41160 11.66 87.46  0.87    565   4235     42   4842
+       8 OHIO        Toledo        280,000 2900 15000 150 2014 18050 16.07 83.10  0.83   1036   5357     54   6446
+       9 MISSISSIPPI Jackson       174,730 1144  5200  52 2015  6396 17.89 81.30  0.81    655   2976     30   3661
+      10 MISSISSIPPI Gulfport       70,700  312  2704  27 2015  3043 10.25 88.86  0.89    441   3825     38   4304
+      11 WASHINGTON  Seattle       666,600 3432 33280 332 2015 37044  9.26 89.84  0.90    515   4992     50   5557
+      12 WASHINGTON  Spokane       212,100 1560 14560 145 2015 16265  9.59 89.52  0.89    736   6865     68   7669
+      13 NEW MEXICO  Albuquerque   560,550 6552 33280 332 2015 40164 16.31 82.86  0.83   1169   5937     59   7165
+      14 NEW MEXICO  Las Cruces    101,000  728  5096  50 2015  5874 12.39 86.76  0.85    721   5046     50   5816
+      15 OHIO        Columbus      858,500 4992 37440 374 2015 42806 11.66 87.46  0.87    581   4361     44   4986
+      16 OHIO        Toledo        282,800 3016 15600 156 2015 18772 16.07 83.10  0.83   1066   5516     55   6638
+
+                                       Total crime count for each state per year                                       3
+                                                                                   03:11 Friday, December 18, 2026
+
+    ---------------------------------------------------------------------------------------------------------------
+    |                            |                                      Year                                      |
+    |                            |--------------------------------------------------------------------------------|
+    |                            |                          2015                          |         2014          |
+    |                            |--------------------------------------------------------+-----------------------|
+    |                            |            | Violent  | Property |          |  Total   |            | Violent  |
+    |                            | Population |  Crime   |  Crime   |  Arson   |  Crime   | Population |  Crime   |
+    |----------------------------+------------+----------+----------+----------+----------+------------+----------|
+    |State                       |            |          |          |          |          |            |          |
+    |----------------------------|            |          |          |          |          |            |          |
+    |OHIO                        |   1,141,300|     8,008|    53,040|       530|    61,578|   1,130,000|     7,700|
+    |----------------------------+------------+----------+----------+----------+----------+------------+----------|
+    |WASHINGTON                  |     878,700|     4,992|    47,840|       477|    53,309|     870,000|     4,800|
+    |----------------------------+------------+----------+----------+----------+----------+------------+----------|
+    |NEW MEXICO                  |     661,550|     7,280|    38,376|       382|    46,038|     655,000|     7,000|
+    |----------------------------+------------+----------+----------+----------+----------+------------+----------|
+    |MISSISSIPPI                 |     245,430|     1,456|     7,904|        79|     9,439|     243,000|     1,400|
+    |----------------------------+------------+----------+----------+----------+----------+------------+----------|
+    |All                         |   2,926,980|    21,736|   147,160|     1,468|   170,364|   2,898,000|    20,900|
+    ---------------------------------------------------------------------------------------------------------------
+    (CONTINUED)
+                                       Total crime count for each state per year                                       4
+                                                                                   03:11 Friday, December 18, 2026
+
+                            ---------------------------------------------------------------
+                            |                            |              Year              |
+                            |                            |--------------------------------|
+                            |                            |              2014              |
+                            |                            |--------------------------------|
+                            |                            | Property |          |  Total   |
+                            |                            |  Crime   |  Arson   |  Crime   |
+                            |----------------------------+----------+----------+----------|
+                            |State                       |          |          |          |
+                            |----------------------------|          |          |          |
+                            |OHIO                        |    51,000|       510|    59,210|
+                            |----------------------------+----------+----------+----------|
+                            |WASHINGTON                  |    46,000|       460|    51,260|
+                            |----------------------------+----------+----------+----------|
+                            |NEW MEXICO                  |    36,900|       369|    44,269|
+                            |----------------------------+----------+----------+----------|
+                            |MISSISSIPPI                 |     7,600|        76|     9,076|
+                            |----------------------------+----------+----------+----------|
+                            |All                         |   141,500|     1,415|   163,815|
+                            ---------------------------------------------------------------
+
+                                        Total crime count for each City per year                                       5
+                                                                                   03:11 Friday, December 18, 2026
+
+    ---------------------------------------------------------------------------------------------------------------
+    |                            |                                      Year                                      |
+    |                            |--------------------------------------------------------------------------------|
+    |                            |                          2015                          |         2014          |
+    |                            |--------------------------------------------------------+-----------------------|
+    |                            |            | Violent  | Property |          |  Total   |            | Violent  |
+    |                            | Population |  Crime   |  Crime   |  Arson   |  Crime   | Population |  Crime   |
+    |----------------------------+------------+----------+----------+----------+----------+------------+----------|
+    |City                        |            |          |          |          |          |            |          |
+    |----------------------------|            |          |          |          |          |            |          |
+    |Columbus                    |     858,500|     4,992|    37,440|       374|    42,806|     850,000|     4,800|
+    |----------------------------+------------+----------+----------+----------+----------+------------+----------|
+    |Seattle                     |     666,600|     3,432|    33,280|       332|    37,044|     660,000|     3,300|
+    |----------------------------+------------+----------+----------+----------+----------+------------+----------|
+    |Albuquerque                 |     560,550|     6,552|    33,280|       332|    40,164|     555,000|     6,300|
+    |----------------------------+------------+----------+----------+----------+----------+------------+----------|
+    |Toledo                      |     282,800|     3,016|    15,600|       156|    18,772|     280,000|     2,900|
+    |----------------------------+------------+----------+----------+----------+----------+------------+----------|
+    |Spokane                     |     212,100|     1,560|    14,560|       145|    16,265|     210,000|     1,500|
+    |----------------------------+------------+----------+----------+----------+----------+------------+----------|
+    |Jackson                     |     174,730|     1,144|     5,200|        52|     6,396|     173,000|     1,100|
+    |----------------------------+------------+----------+----------+----------+----------+------------+----------|
+    |Las Cruces                  |     101,000|       728|     5,096|        50|     5,874|     100,000|       700|
+    |----------------------------+------------+----------+----------+----------+----------+------------+----------|
+    |Gulfport                    |      70,700|       312|     2,704|        27|     3,043|      70,000|       300|
+    |----------------------------+------------+----------+----------+----------+----------+------------+----------|
+    |All                         |   2,926,980|    21,736|   147,160|     1,468|   170,364|   2,898,000|    20,900|
+    ---------------------------------------------------------------------------------------------------------------
+    (CONTINUED)
+                                        Total crime count for each City per year                                       6
+                                                                                   03:11 Friday, December 18, 2026
+
+                            ---------------------------------------------------------------
+                            |                            |              Year              |
+                            |                            |--------------------------------|
+                            |                            |              2014              |
+                            |                            |--------------------------------|
+                            |                            | Property |          |  Total   |
+                            |                            |  Crime   |  Arson   |  Crime   |
+                            |----------------------------+----------+----------+----------|
+                            |City                        |          |          |          |
+                            |----------------------------|          |          |          |
+                            |Columbus                    |    36,000|       360|    41,160|
+                            |----------------------------+----------+----------+----------|
+                            |Seattle                     |    32,000|       320|    35,620|
+                            |----------------------------+----------+----------+----------|
+                            |Albuquerque                 |    32,000|       320|    38,620|
+                            |----------------------------+----------+----------+----------|
+                            |Toledo                      |    15,000|       150|    18,050|
+                            |----------------------------+----------+----------+----------|
+                            |Spokane                     |    14,000|       140|    15,640|
+                            |----------------------------+----------+----------+----------|
+                            |Jackson                     |     5,000|        50|     6,150|
+                            |----------------------------+----------+----------+----------|
+                            |Las Cruces                  |     4,900|        49|     5,649|
+                            |----------------------------+----------+----------+----------|
+                            |Gulfport                    |     2,600|        26|     2,926|
+                            |----------------------------+----------+----------+----------|
+                            |All                         |   141,500|     1,415|   163,815|
+                            ---------------------------------------------------------------
+
+                                        Total crime count for each City per year                                       7
+                                                                                   03:11 Friday, December 18, 2026
+
+                                                               t                                              A
+                                                               o                                              r
+                                             P                 t               p              V       P       s       T
+                                       V     r                 a        v      r              i       r       o       o
+                                       i     o                 l        i      o              o       o       n       t
+                                       o     p                 _        o      p              _       _       _       _
+                                  P    l     e                 c        _      _              C       C       C       C
+                                  o    e     r                 r        c      c      a       r       r       r       r
+                                  p    n     t                 i        r      r      r       i       i       i       i
+                                  u    t     y                 m        i      i      s       m       m       m       m
+                                  l    _     _                 e        m      m      o       e       e       e       e
+     S                            a    C     C     A           _        e      e      n       _       _       _       _
+     t            C               t    r     r     r     Y     c        _      _      _       R       R       R       R
+     a            i               i    i     i     s     e     i        p      p      p       a       a       a       a
+     t            t               o    m     m     o     a     t        e      e      e       t       t       t       t
+     e            y               n    e     e     n     r     y        r      r      r       e       e       e       e
+
+MISSISSIPPI  Jackson        174,730  1144   5200   52  2015   6396  17.89  81.30   0.81     655    2976      30    3661
+MISSISSIPPI  Jackson        173,000  1100   5000   50  2014   6150  17.89  81.30   0.81     636    2890      29    3555
+MISSISSIPPI  Gulfport        70,700   312   2704   27  2015   3043  10.25  88.86   0.89     441    3825      38    4304
+MISSISSIPPI  Gulfport        70,000   300   2600   26  2014   2926  10.25  88.86   0.89     429    3714      37    4180
+NEW MEXICO   Albuquerque    560,550  6552  33280  332  2015  40164  16.31  82.86   0.83    1169    5937      59    7165
+NEW MEXICO   Albuquerque    555,000  6300  32000  320  2014  38620  16.31  82.86   0.83    1135    5766      58    6959
+NEW MEXICO   Las Cruces     101,000   728   5096   50  2015   5874  12.39  86.76   0.85     721    5046      50    5816
+NEW MEXICO   Las Cruces     100,000   700   4900   49  2014   5649  12.39  86.74   0.87     700    4900      49    5649
+OHIO         Columbus       858,500  4992  37440  374  2015  42806  11.66  87.46   0.87     581    4361      44    4986
+OHIO         Columbus       850,000  4800  36000  360  2014  41160  11.66  87.46   0.87     565    4235      42    4842
+OHIO         Toledo         282,800  3016  15600  156  2015  18772  16.07  83.10   0.83    1066    5516      55    6638
+OHIO         Toledo         280,000  2900  15000  150  2014  18050  16.07  83.10   0.83    1036    5357      54    6446
+WASHINGTON   Seattle        666,600  3432  33280  332  2015  37044   9.26  89.84   0.90     515    4992      50    5557
+WASHINGTON   Seattle        660,000  3300  32000  320  2014  35620   9.26  89.84   0.90     500    4848      48    5397
+WASHINGTON   Spokane        212,100  1560  14560  145  2015  16265   9.59  89.52   0.89     736    6865      68    7669
+WASHINGTON   Spokane        210,000  1500  14000  140  2014  15640   9.59  89.51   0.90     714    6667      67    7448
+
+                                   City Rank based on Total Crime Rate for year 2014                                   8
+                                                                                   03:11 Friday, December 18, 2026
+
+                                                                                       Total    Total
+                                                                          Total        Crime    Crime
+                  State          City           Year    Population        Crime         Rate     Rank
+
+                  WASHINGTON     Spokane        2014       210,000       15,640        7,448      1
+                  NEW MEXICO     Albuquerque    2014       555,000       38,620        6,959      2
+                  OHIO           Toledo         2014       280,000       18,050        6,446      3
+                  NEW MEXICO     Las Cruces     2014       100,000        5,649        5,649      4
+                  WASHINGTON     Seattle        2014       660,000       35,620        5,397      5
+                  OHIO           Columbus       2014       850,000       41,160        4,842      6
+                  MISSISSIPPI    Gulfport       2014        70,000        2,926        4,180      7
+                  MISSISSIPPI    Jackson        2014       173,000        6,150        3,555      8
+
+                                 City Rank based on Total Crime Rate for the year 2015                                 9
+                                                                                   03:11 Friday, December 18, 2026
+
+                                                                                       Total    Total
+                                                                          Total        Crime    Crime
+                  State          City           Year    Population        Crime         Rate     Rank
+
+                  WASHINGTON     Spokane        2015       212,100       16,265        7,669      1
+                  NEW MEXICO     Albuquerque    2015       560,550       40,164        7,165      2
+                  OHIO           Toledo         2015       282,800       18,772        6,638      3
+                  NEW MEXICO     Las Cruces     2015       101,000        5,874        5,816      4
+                  WASHINGTON     Seattle        2015       666,600       37,044        5,557      5
+                  OHIO           Columbus       2015       858,500       42,806        4,986      6
+                  MISSISSIPPI    Gulfport       2015        70,700        3,043        4,304      7
+                  MISSISSIPPI    Jackson        2015       174,730        6,396        3,661      8
+
+                                 City Rank based on Total Crime Rate for the year 2015                                10
+                                                                                   03:11 Friday, December 18, 2026
+
+                                                                                                                 total_
+                                                                                                                 crime_
+                                                              Population_     Violent_    Property_    Arson_     city_
+ Obs    State          Year    _TYPE_    _PAGE_    _TABLE_        Sum        Crime_Sum    Crime_Sum      Sum       Sum
+
+   1    OHIO           2015      11         1         1         1141300         8008         53040       530      61578
+   2    OHIO           2014      11         1         1         1130000         7700         51000       510      59210
+   3    WASHINGTON     2015      11         1         1          878700         4992         47840       477      53309
+   4    WASHINGTON     2014      11         1         1          870000         4800         46000       460      51260
+   5    NEW MEXICO     2015      11         1         1          661550         7280         38376       382      46038
+   6    NEW MEXICO     2014      11         1         1          655000         7000         36900       369      44269
+   7    MISSISSIPPI    2015      11         1         1          245430         1456          7904        79       9439
+   8    MISSISSIPPI    2014      11         1         1          243000         1400          7600        76       9076
+   9                   2015      01         1         1         2926980        21736        147160      1468     170364
+  10                   2014      01         1         1         2898000        20900        141500      1415     163815
+
+                                 City Rank based on Total Crime Rate for the year 2015                                11
+                                                                                   03:11 Friday, December 18, 2026
+
+                                                                                                             total_
+                                                                                                             crime_
+                                                          Population_     Violent_    Property_    Arson_     city_
+    State          Year    _TYPE_    _PAGE_    _TABLE_        Sum        Crime_Sum    Crime_Sum      Sum       Sum
+
+    OHIO           2014      11         1         1         1130000         7700         51000       510      59210
+    WASHINGTON     2014      11         1         1          870000         4800         46000       460      51260
+    NEW MEXICO     2014      11         1         1          655000         7000         36900       369      44269
+    MISSISSIPPI    2014      11         1         1          243000         1400          7600        76       9076
+                   2014      01         1         1         2898000        20900        141500      1415     163815
+
+                                 City Rank based on Total Crime Rate for the year 2015                                12
+                                                                                   03:11 Friday, December 18, 2026
+
+                                                                                                  total_
+                                                                                                  crime_
+                                                   Population_    Violent_   Property_   Arson_    city_   tot_crime_
+  State         Year   _TYPE_   _PAGE_   _TABLE_       Sum       Crime_Sum   Crime_Sum     Sum      Sum    state_rate
+
+  OHIO          2014     11        1        1        1130000        7700        51000      510     59210        5,240
+  WASHINGTON    2014     11        1        1         870000        4800        46000      460     51260        5,892
+  NEW MEXICO    2014     11        1        1         655000        7000        36900      369     44269        6,759
+  MISSISSIPPI   2014     11        1        1         243000        1400         7600       76      9076        3,735
+                2014     01        1        1        2898000       20900       141500     1415    163815        5,653
+
+                                    Highest Total Crime Rate by State for Year 2014                                   13
+                                                                                   03:11 Friday, December 18, 2026
+
+                                                   Total        Total        Total
+                                                 Violent     Property        Arson        Total
+                                    State       Crime of     Crime of     Crime of     Crime of    Crime Rate
+          State          Year    Population        State        State        State        State     of State
+
+          NEW MEXICO     2014       655,000        7,000       36,900          369       44,269         6,759
+          WASHINGTON     2014       870,000        4,800       46,000          460       51,260         5,892
+                         2014     2,898,000       20,900      141,500        1,415      163,815         5,653
+          OHIO           2014     1,130,000        7,700       51,000          510       59,210         5,240
+          MISSISSIPPI    2014       243,000        1,400        7,600           76        9,076         3,735
+
+                                    Highest Total Crime Rate by State for Year 2014                                   14
+                                                                                   03:11 Friday, December 18, 2026
+
+                                                                                                             total_
+                                                                                                             crime_
+                                                          Population_     Violent_    Property_    Arson_     city_
+    State          Year    _TYPE_    _PAGE_    _TABLE_        Sum        Crime_Sum    Crime_Sum      Sum       Sum
+
+    OHIO           2015      11         1         1         1141300         8008         53040       530      61578
+    WASHINGTON     2015      11         1         1          878700         4992         47840       477      53309
+    NEW MEXICO     2015      11         1         1          661550         7280         38376       382      46038
+    MISSISSIPPI    2015      11         1         1          245430         1456          7904        79       9439
+                   2015      01         1         1         2926980        21736        147160      1468     170364
+
+                                    Highest Total Crime Rate by State for Year 2015                                   15
+                                                                                   03:11 Friday, December 18, 2026
+
+                                                   Total        Total        Total
+                                                 Violent     Property        Arson        Total
+                                    State       Crime of     Crime of     Crime of     Crime of    Crime Rate
+          State          Year    Population        State        State        State        State     of State
+
+          NEW MEXICO     2015       661,550        7,280       38,376          382       46,038         6,959
+          WASHINGTON     2015       878,700        4,992       47,840          477       53,309         6,067
+                         2015     2,926,980       21,736      147,160        1,468      170,364         5,820
+          OHIO           2015     1,141,300        8,008       53,040          530       61,578         5,395
+          MISSISSIPPI    2015       245,430        1,456        7,904           79        9,439         3,846
+

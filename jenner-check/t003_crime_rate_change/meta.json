@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_crime_rate_change",
+  "source_file": "CrimeRatePerCh.sas",
+  "source_blob_sha": "32d49da08743436e3ee94b2b89bf78041c951b36",
+  "source_commit": "2c14d2d4ad8b67836e91cbe4ed1d7fabebb216bd",
+  "notes": "whole CrimeRatePerCh.sas on an inline formatdata table standing in for the output of ImportPrg.sas"
+}

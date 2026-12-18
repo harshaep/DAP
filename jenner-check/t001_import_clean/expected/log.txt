@@ -1,0 +1,111 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Bundle setup: stands in for the Excel import in ImportPrg.sas (the .xls is not
+5             in the repo). Same column names the import produces; USCRPT points at WORK. */
+6          libname USCRPT "%sysfunc(pathname(work))";
+NOTE: Libref USCRPT refers to the same physical library as WORK.
+NOTE: Libref USCRPT was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_c89912c87a7f403e818f7d22e23ff973/work/a90814f3-8f23-4a48-acc9-4b3ed5b6877a
+7
+8          data USCRPT.USCReport;
+9          	infile datalines dsd truncover;
+10         	input State :$30. City :$30. Population1 Violent_crime Murder Robbery Aggravated_assault
+11         	      VAR7 VAR8 Property_crime Burglary Larceny__theft Motor_vehicle_theft Arson4 c;
+12         datalines;
+21         ;
+22         run;
+
+NOTE: The data set USCRPT.USCREPORT has 8 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23
+24         /* ---- ImportPrg.sas, from the data step onward ---- */
+25
+26         data work.tempUSCR (drop = fil_state fil_city fil_population);
+27         	 rename c = Year
+28         	 		Population1 = Population
+29         	 		VAR7 = Rape_Revised
+30         	 		VAR8 = Rape_Legacy
+31         	 		Larceny__theft = Larceny_theft
+32         	 		Arson4 = Arson;
+33         	 set uscrpt.USCREPORT;
+34         	 retain fil_state fil_city fil_population;
+35         	 if not missing (State)
+36         	 		then fil_state = State;
+37         	 		State = fil_state;
+38         	 if not missing (City)
+39         	 		then fil_city = City;
+40         	 		City = fil_city;
+41         	 if not missing (Population1)
+42         	 		then fil_population = round(Population1+(Population1*0.0076));
+43         	 		else Population1 = fil_population;
+44         	 Rape = round(Sum(VAR7,VAR8));
+45         	 City=compress(City,"0123456789");
+46            	 State=compress(State,"0123456789");
+47         	 drop VAR7 VAR8;
+48         	 output tempUSCR;
+49         run;
+
+NOTE: There were 8 observations read from the data set USCRPT.USCREPORT.
+NOTE: The data set WORK.TEMPUSCR has 8 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+50
+51         proc stdize data = work.tempUSCR out = USCRPT.CleanData missing = mean reponly;
+52         	var _numeric_;
+53         	format violent_crime 9. murder 9. robbery 9. aggravated_assault 9.
+54         		   property_crime 9. burglary 9. larceny_theft 9. motor_vehicle_theft 9. arson 9. rape 9.;
+55         run;
+NOTE: The data set USCRPT.CLEANDATA has 8 observations and 14 variables.
+NOTE: PROCEDURE STDIZE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+56
+57         proc print data = USCRPT.CleanData noobs;
+58         run;
+
+NOTE: There were 8 observations read from the data set USCRPT.CLEANDATA.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59
+60         data USCRPT.formatdata;
+61         	set USCRPT.CleanData;
+62         	total_crime_city = sum(Violent_Crime,Property_crime,arson);
+63         	vio_crime_per = (violent_crime/total_crime_city) * 100;
+64         	prop_crime_per = (property_crime/total_crime_city) * 100;
+65         	arson_per = (arson/total_crime_city) * 100;
+66         	drop murder robbery aggravated_assault burglary larceny_theft motor_vehicle_theft rape;
+67         	format population comma9. vio_crime_per 5.2 prop_crime_per 5.2 arson_per 5.2 total_crime_city 9.;
+68         run;
+
+NOTE: There were 8 observations read from the data set USCRPT.CLEANDATA.
+NOTE: The data set USCRPT.FORMATDATA has 8 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+69
+70         proc print data = uscrpt.formatdata noobs;
+71         run;
+
+NOTE: There were 8 observations read from the data set USCRPT.FORMATDATA.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
