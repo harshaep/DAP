@@ -1,0 +1,43 @@
+                                                   The Jenner System               03:11 Friday, December 18, 2026     1
+
+
+                                                       Violent_                              Aggravated_
+               State      City          Population        crime       Murder      Robbery      assault
+
+               ALABAMA    Birmingham       212000          1500           30          400           900
+               ALABAMA    Birmingham       213000          1450           28          380           880
+               ALABAMA    Huntsville       180000           600           10          120           420
+               ALABAMA    Huntsville       182000           640           12          130           440
+               ALASKA     Anchorage        298000          3100           25          500          2000
+               ALASKA     Anchorage        300000          3300           27          520          2100
+               ARIZONA    Phoenix         1500000          9000          120         2900          5000
+               ARIZONA    Phoenix         1520000          9500          130         3000          5300
+
+                                                         Motor_
+               Property_                  Larceny_     vehicle_
+                 crime       Burglary        theft        theft        Arson    Year         Rape
+
+                    9000         2500         5600          900           40    2014          115
+                    8800         2400         5500          900          168    2015          112
+                    5200         1300         3500          400           22    2014           85
+                    5100         1250         3450          400           25    2015           88
+                   12000         2300         8600         1100          150    2014          980
+                   12500         2400         8900         1200          160    2015         1020
+                   52000        11000        34000         7000          380    2014         1750
+                   51000        10500        33500         7000          400    2015         1850
+
+                                                   The Jenner System               03:11 Friday, December 18, 2026     2
+
+                                                                               total_
+                                      Violent_  Property_                      crime_     vio_      prop_    arson_
+    State    City        Population      crime    crime        Arson  Year       city  crime_per  crime_per    per
+
+    ALABAMA  Birmingham     212,000       1500       9000         40  2014      10540    14.23      85.39      0.38
+    ALABAMA  Birmingham     213,000       1450       8800        168  2015      10418    13.92      84.47      1.61
+    ALABAMA  Huntsville     180,000        600       5200         22  2014       5822    10.31      89.32      0.38
+    ALABAMA  Huntsville     182,000        640       5100         25  2015       5765    11.10      88.46      0.43
+    ALASKA   Anchorage      298,000       3100      12000        150  2014      15250    20.33      78.69      0.98
+    ALASKA   Anchorage      300,000       3300      12500        160  2015      15960    20.68      78.32      1.00
+    ARIZONA  Phoenix      1,500,000       9000      52000        380  2014      61380    14.66      84.72      0.62
+    ARIZONA  Phoenix      1,520,000       9500      51000        400  2015      60900    15.60      83.74      0.66
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_obj1_state_city_rank",
+  "source_file": "Obj1andobj2.sas",
+  "source_blob_sha": "a067dcb09c4e393a924bb6dd28c0a490ad96543b",
+  "source_commit": "2c14d2d4ad8b67836e91cbe4ed1d7fabebb216bd",
+  "notes": "formatdata, state/city PROC TABULATE totals and PROC RANK from Obj1andobj2.sas on inline rows standing in for cleanuscr1.csv"
+}

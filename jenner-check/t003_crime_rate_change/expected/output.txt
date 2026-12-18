@@ -1,0 +1,219 @@
+                                                   The Jenner System               03:11 Friday, December 18, 2026     1
+
+                                                                                               vio_    prop_
+                                                    Violent_  Property_           total_     crime_   crime_   arson_
+   Obs  State        City         Year  Population    Crime     Crime    Arson  crime_city      per      per      per
+
+     1  MISSISSIPPI  Jackson      2014    173000      1100       5000      12       6112    17.9974  81.8063  0.19634
+     2  MISSISSIPPI  Gulfport     2014     70000       300       2600       5       2905    10.3270  89.5009  0.17212
+     3  WASHINGTON   Seattle      2014    660000      3300      32000      40      35340     9.3379  90.5490  0.11319
+     4  WASHINGTON   Spokane      2014    210000      1500      14000      30      15530     9.6587  90.1481  0.19317
+     5  NEW MEXICO   Albuquerque  2014    555000      6300      32000      60      38360    16.4234  83.4202  0.15641
+     6  NEW MEXICO   Las Cruces   2014    100000       700       4900       9       5609    12.4799  87.3596  0.16046
+     7  OHIO         Columbus     2014    850000      4800      36000      70      40870    11.7446  88.0842  0.17127
+     8  OHIO         Toledo       2014    280000      2900      15000      20      17920    16.1830  83.7054  0.11161
+     9  MISSISSIPPI  Jackson      2015    174730      1166       5300      12       6478    17.9994  81.8154  0.18524
+    10  MISSISSIPPI  Gulfport     2015     70700       279       2418       4       2701    10.3295  89.5224  0.14809
+    11  WASHINGTON   Seattle      2015    666600      3498      33920      42      37460     9.3380  90.5499  0.11212
+    12  WASHINGTON   Spokane      2015    212100      1395      13020      27      14442     9.6593  90.1537  0.18695
+    13  NEW MEXICO   Albuquerque  2015    560550      6678      33920      63      40661    16.4236  83.4215  0.15494
+    14  NEW MEXICO   Las Cruces   2015    101000       651       4557       8       5216    12.4808  87.3658  0.15337
+    15  OHIO         Columbus     2015    858500      5088      38160      74      43322    11.7446  88.0846  0.17081
+    16  OHIO         Toledo       2015    282800      2697      13950      18      16665    16.1836  83.7084  0.10801
+
+                                                   The Jenner System               03:11 Friday, December 18, 2026     2
+
+-------------------------------------------------- State=MISSISSIPPI ---------------------------------------------------
+
+                                                                                  vio_     prop_
+                                   Violent_   Property_             total_      crime_    crime_    arson_    crime_
+    City       Year   Population     Crime      Crime     Arson   crime_city       per       per       per      rate
+
+    Jackson    2014     173000       1100        5000       12       6112      17.9974   81.8063   0.19634   3532.95
+    Gulfport   2014      70000        300        2600        5       2905      10.3270   89.5009   0.17212   4150.00
+    Jackson    2015     174730       1166        5300       12       6478      17.9994   81.8154   0.18524   3707.43
+    Gulfport   2015      70700        279        2418        4       2701      10.3295   89.5224   0.14809   3820.37
+
+--------------------------------------------------- State=NEW MEXICO ---------------------------------------------------
+
+                                                                                   vio_     prop_
+                                    Violent_   Property_             total_      crime_    crime_    arson_    crime_
+  City          Year   Population     Crime      Crime     Arson   crime_city       per       per       per      rate
+
+  Albuquerque   2014     555000       6300       32000       60       38360     16.4234   83.4202   0.15641   6911.71
+  Las Cruces    2014     100000        700        4900        9        5609     12.4799   87.3596   0.16046   5609.00
+  Albuquerque   2015     560550       6678       33920       63       40661     16.4236   83.4215   0.15494   7253.77
+  Las Cruces    2015     101000        651        4557        8        5216     12.4808   87.3658   0.15337   5164.36
+
+------------------------------------------------------ State=OHIO ------------------------------------------------------
+
+                                                                                  vio_     prop_
+                                   Violent_   Property_             total_      crime_    crime_    arson_    crime_
+    City       Year   Population     Crime      Crime     Arson   crime_city       per       per       per      rate
+
+    Columbus   2014     850000       4800       36000       70       40870     11.7446   88.0842   0.17127   4808.24
+    Toledo     2014     280000       2900       15000       20       17920     16.1830   83.7054   0.11161   6400.00
+    Columbus   2015     858500       5088       38160       74       43322     11.7446   88.0846   0.17081   5046.24
+    Toledo     2015     282800       2697       13950       18       16665     16.1836   83.7084   0.10801   5892.86
+
+--------------------------------------------------- State=WASHINGTON ---------------------------------------------------
+
+                                                                                  vio_       prop_
+                                 Violent_    Property_               total_      crime_     crime_     arson_     crime_
+City       Year    Population      Crime       Crime      Arson    crime_city      per         per        per       rate
+
+Seattle    2014      660000        3300        32000        40        35340      9.3379    90.5490    0.11319    5354.55
+Spokane    2014      210000        1500        14000        30        15530      9.6587    90.1481    0.19317    7395.24
+Seattle    2015      666600        3498        33920        42        37460      9.3380    90.5499    0.11212    5619.56
+Spokane    2015      212100        1395        13020        27        14442      9.6593    90.1537    0.18695    6809.05
+
+                                                   The Jenner System               03:11 Friday, December 18, 2026     3
+
+                                                                                       vio_   prop_
+                                                Violent_ Property_         total_    crime_  crime_  arson_  crime_
+    Obs State       City        Year Population   Crime    Crime   Arson crime_city     per     per     per    rate
+
+     1  MISSISSIPPI Jackson     2014   173000     1100      5000     12      6112   17.9974 81.8063 0.19634 3532.95
+     2  MISSISSIPPI Gulfport    2014    70000      300      2600      5      2905   10.3270 89.5009 0.17212 4150.00
+     3  NEW MEXICO  Albuquerque 2014   555000     6300     32000     60     38360   16.4234 83.4202 0.15641 6911.71
+     4  NEW MEXICO  Las Cruces  2014   100000      700      4900      9      5609   12.4799 87.3596 0.16046 5609.00
+     5  OHIO        Columbus    2014   850000     4800     36000     70     40870   11.7446 88.0842 0.17127 4808.24
+     6  OHIO        Toledo      2014   280000     2900     15000     20     17920   16.1830 83.7054 0.11161 6400.00
+     7  WASHINGTON  Seattle     2014   660000     3300     32000     40     35340    9.3379 90.5490 0.11319 5354.55
+     8  WASHINGTON  Spokane     2014   210000     1500     14000     30     15530    9.6587 90.1481 0.19317 7395.24
+
+                                                   The Jenner System               03:11 Friday, December 18, 2026     4
+
+                                                                                       vio_   prop_
+                                                Violent_ Property_         total_    crime_  crime_  arson_  crime_
+    Obs State       City        Year Population   Crime    Crime   Arson crime_city     per     per     per    rate
+
+     1  MISSISSIPPI Jackson     2015   174730     1166      5300     12      6478   17.9994 81.8154 0.18524 3707.43
+     2  MISSISSIPPI Gulfport    2015    70700      279      2418      4      2701   10.3295 89.5224 0.14809 3820.37
+     3  NEW MEXICO  Albuquerque 2015   560550     6678     33920     63     40661   16.4236 83.4215 0.15494 7253.77
+     4  NEW MEXICO  Las Cruces  2015   101000      651      4557      8      5216   12.4808 87.3658 0.15337 5164.36
+     5  OHIO        Columbus    2015   858500     5088     38160     74     43322   11.7446 88.0846 0.17081 5046.24
+     6  OHIO        Toledo      2015   282800     2697     13950     18     16665   16.1836 83.7084 0.10801 5892.86
+     7  WASHINGTON  Seattle     2015   666600     3498     33920     42     37460    9.3380 90.5499 0.11212 5619.56
+     8  WASHINGTON  Spokane     2015   212100     1395     13020     27     14442    9.6593 90.1537 0.18695 6809.05
+
+                                    Top Violent Crime Percentage Increase by Cities                                    5
+                                                                                   03:11 Friday, December 18, 2026
+
+                                                                                          Violent
+                                                                    2014       2015        Crime
+                                                                  Violent    Violent    Percentage
+                      State          City           Population     Crime      Crime       Change
+
+                      MISSISSIPPI    Jackson          173000        1,100      1,166         6.00
+                      NEW MEXICO     Albuquerque      555000        6,300      6,678         6.00
+                      OHIO           Columbus         850000        4,800      5,088         6.00
+                      WASHINGTON     Seattle          660000        3,300      3,498         6.00
+                      MISSISSIPPI    Gulfport          70000          300        279        -7.00
+                      NEW MEXICO     Las Cruces       100000          700        651        -7.00
+                      OHIO           Toledo           280000        2,900      2,697        -7.00
+                      WASHINGTON     Spokane          210000        1,500      1,395        -7.00
+
+                                   Least Violent Crime Percentage Increase by Cities                                   6
+                                                                                   03:11 Friday, December 18, 2026
+
+                                                                                          Violent
+                                                                    2014       2015        Crime
+                                                                  Violent    Violent    Percentage
+                      State          City           Population     Crime      Crime       Change
+
+                      MISSISSIPPI    Gulfport          70000          300        279        -7.00
+                      NEW MEXICO     Las Cruces       100000          700        651        -7.00
+                      OHIO           Toledo           280000        2,900      2,697        -7.00
+                      WASHINGTON     Spokane          210000        1,500      1,395        -7.00
+                      MISSISSIPPI    Jackson          173000        1,100      1,166         6.00
+                      NEW MEXICO     Albuquerque      555000        6,300      6,678         6.00
+                      OHIO           Columbus         850000        4,800      5,088         6.00
+                      WASHINGTON     Seattle          660000        3,300      3,498         6.00
+
+                                    Top Property Crime Percentage Increase by Cities                                   7
+                                                                                   03:11 Friday, December 18, 2026
+
+                                                                                          Property
+                                                                   2014        2015         Crime
+                                                                 Property    Property    Percentage
+                     State          City           Population      Crime       Crime       Change
+
+                     MISSISSIPPI    Jackson          173000        5,000       5,300          6.00
+                     NEW MEXICO     Albuquerque      555000       32,000      33,920          6.00
+                     OHIO           Columbus         850000       36,000      38,160          6.00
+                     WASHINGTON     Seattle          660000       32,000      33,920          6.00
+                     MISSISSIPPI    Gulfport          70000        2,600       2,418         -7.00
+                     NEW MEXICO     Las Cruces       100000        4,900       4,557         -7.00
+                     OHIO           Toledo           280000       15,000      13,950         -7.00
+                     WASHINGTON     Spokane          210000       14,000      13,020         -7.00
+
+                                   Least Property Crime Percentage Increase by Cities                                  8
+                                                                                   03:11 Friday, December 18, 2026
+
+                                                                                          Property
+                                                                   2014        2015         Crime
+                                                                 Property    Property    Percentage
+                     State          City           Population      Crime       Crime       Change
+
+                     MISSISSIPPI    Gulfport          70000        2,600       2,418         -7.00
+                     NEW MEXICO     Las Cruces       100000        4,900       4,557         -7.00
+                     OHIO           Toledo           280000       15,000      13,950         -7.00
+                     WASHINGTON     Spokane          210000       14,000      13,020         -7.00
+                     MISSISSIPPI    Jackson          173000        5,000       5,300          6.00
+                     NEW MEXICO     Albuquerque      555000       32,000      33,920          6.00
+                     OHIO           Columbus         850000       36,000      38,160          6.00
+                     WASHINGTON     Seattle          660000       32,000      33,920          6.00
+
+                                       Top Violent Crime Percentage Change States                                      9
+                                                                                   03:11 Friday, December 18, 2026
+
+                                                                           Violent
+                                                   Violent    Violent       Crime
+                                                    Crime      Crime     Percentage
+                                    State            2014       2015       Change
+
+                                    NEW MEXICO       7,000      7,329        4.70
+                                    MISSISSIPPI      1,400      1,445        3.21
+                                    WASHINGTON       4,800      4,893        1.94
+                                    OHIO             7,700      7,785        1.10
+
+                                      Least Violent Crime Percentage Change States                                    10
+                                                                                   03:11 Friday, December 18, 2026
+
+                                                                           Violent
+                                                   Violent    Violent       Crime
+                                                    Crime      Crime     Percentage
+                                    State            2014       2015       Change
+
+                                    OHIO             7,700      7,785        1.10
+                                    WASHINGTON       4,800      4,893        1.94
+                                    MISSISSIPPI      1,400      1,445        3.21
+                                    NEW MEXICO       7,000      7,329        4.70
+
+                                      Top Property Crime Percentage Change States                                     11
+                                                                                   03:11 Friday, December 18, 2026
+
+                                                                           Property
+                                                  Property    Property       Crime
+                                                    Crime       Crime     Percentage
+                                   State            2014        2015        Change
+
+                                   NEW MEXICO      36,900      38,477         4.27
+                                   OHIO            51,000      52,110         2.18
+                                   WASHINGTON      46,000      46,940         2.04
+                                   MISSISSIPPI      7,600       7,718         1.55
+
+                                     Least Property Crime Percentage Change States                                    12
+                                                                                   03:11 Friday, December 18, 2026
+
+                                                                           Property
+                                                  Property    Property       Crime
+                                                    Crime       Crime     Percentage
+                                   State            2014        2015        Change
+
+                                   MISSISSIPPI      7,600       7,718         1.55
+                                   WASHINGTON      46,000      46,940         2.04
+                                   OHIO            51,000      52,110         2.18
+                                   NEW MEXICO      36,900      38,477         4.27
+
